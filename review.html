@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Title -->
+  <title>Divine Dishes | Recipe</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="review.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/6dcf8451c5.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <!-- Navbar -->
+  <header class="navbar glass">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">
+        <img src="logoo.png" alt="Divine Dishes Logo" class="logo-img">
+        <h1 class="logo">Divine<span>Dishes</span></h1>
+      </a>
+      
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <nav id="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="contactus.html">Contact</a></li>
+          <li><a href="review.html"class="active">Reviews</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main>
+    <section class="review-page-section container">
+        <h2 class="page-title">
+            <span class="highlight">What Our</span> Users Say
+        </h2>
+        <p class="intro-text">
+            Join the community and share your experience with us! See what others are saying about Divine Dishes and contribute your own review below.
+        </p>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="woman1.jpg" alt="User Avatar" class="reviewer-avatar">
+                    <div class="reviewer-info">
+                        <h3>Aifa Akbar</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Divine Dishes is my go-to for new recipe ideas. The search function is amazing, and the recipes are easy to follow. A must-have for anyone who loves cooking!"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="woman2.jpg" alt="User Avatar" class="reviewer-avatar">
+                    <div class="reviewer-info">
+                        <h3>Bushra Fatima</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"I love the clean design! It's so easy to navigate. I've found some fantastic meals for my family. The recipes are detailed and the ingredients list is perfect."</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <img src="woman3.jpg" alt="User Avatar" class="reviewer-avatar">
+                    <div class="reviewer-info">
+                        <h3>Urooba Batool</h3>
+                        <div class="review-rating">
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"The website is very intuitive. The variety of dishes is impressive. I appreciate the effort put into making it responsive. Great job!"</p>
+            </div>
+        </div>
+
+        <div class="review-form-container">
+            <h2 class="form-title">Submit Your Review</h2>
+            <form action="#" class="review-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="review">Your Review</label>
+                    <textarea id="review" name="review" rows="5" placeholder="Write your review here..." required></textarea>
+                </div>
+                <div class="form-group rating-group">
+                    <label for="rating">Rating:</label>
+                    <div class="stars">
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5" title="5 stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4" title="4 stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3" title="3 stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2" title="2 stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1" title="1 star"><i class="fa-solid fa-star"></i></label>
+                    </div>
+                </div>
+                <button type="submit" class="btn submit-btn">Submit Review <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+</main>
+
+    <footer class="footer">
+    <div class="footer-content">
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+      <p>© 2025 Divine Dishes. Crafted with love ✨</p>
+    </div>
+  </footer>
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    const overlay = document.getElementById('overlay');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+      overlay.classList.toggle('active');
+    });
+    
+    overlay.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      nav.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+    
+    // Close menu when clicking on links
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+        overlay.classList.remove('active');
+      });
+    });
+    
+    // Counter animation for stats
+    function animateCounter() {
+      const counters = document.querySelectorAll('.count');
+      const speed = 200; // The lower the slower
+      
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        
+        const inc = target / speed;
+        
+        if (count < target) {
+          counter.innerText = Math.ceil(count + inc);
+          setTimeout(() => animateCounter(), 1);
+        } else {
+          counter.innerText = target;
+        }
+      });
+    }
+    
+    // Start counter animation when stats section is in view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    observer.observe(document.querySelector('.stats-section'));
+</script>
+</body>
+</html>

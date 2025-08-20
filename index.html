@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Title -->
+  <title>Divine Dishes | Home</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Scripts -->
+  <script src="https://kit.fontawesome.com/6dcf8451c5.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Overlay for mobile menu -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Navbar -->
+  <header class="navbar glass">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">
+        <img src="logoo.png" alt="Divine Dishes Logo" class="logo-img">
+        <h1 class="logo">Divine<span>Dishes</span></h1>
+      </a>
+      
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <nav id="nav">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="contactus.html">Contact</a></li>
+          <li><a href="review.html">Reviews</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-content">
+        <h2>Cook with Elegance ✨</h2>
+        <p>Explore a curated world of flavors with recipes designed to delight and inspire.</p>
+        <a href="recipes.html" class="btn btn-elegant">Discover Recipes</a>
+      </div>
+      <div class="hero-image">
+        <img src="spoon.png" alt="Delicious Food">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features fade-in">
+    <h2 class="section-title">Why Divine Dishes?</h2>
+    <div class="container grid-3">
+      <div class="card glass-card">
+        <div class="icon-circle pastel-pink"><i class="fas fa-seedling"></i></div>
+        <h3>Fresh Ingredients</h3>
+        <p>Healthy cooking begins with natural, fresh ingredients.</p>
+      </div>
+      <div class="card glass-card">
+        <div class="icon-circle pastel-blue"><i class="fas fa-utensils"></i></div>
+        <h3>Easy Recipes</h3>
+        <p>Step-by-step guides make every recipe effortless.</p>
+      </div>
+      <div class="card glass-card">
+        <div class="icon-circle pastel-green"><i class="fas fa-globe"></i></div>
+        <h3>Global Flavors</h3>
+        <p>Discover dishes inspired by cultures worldwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat">
+        <h2 class="count" data-target="800">0</h2>
+        <p>Dishes Published</p>
+      </div>
+      <div class="stat">
+        <h2 class="count" data-target="585">0</h2>
+        <p>Happy Clients</p>
+      </div>
+      <div class="stat">
+        <h2 class="count" data-target="17">0</h2>
+        <p>Awards Won</p>
+      </div>
+      <div class="stat">
+        <h2 class="count" data-target="5">0</h2>
+        <p>Years of Experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+      <p>© 2025 Divine Dishes. Crafted with love ✨</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    const overlay = document.getElementById('overlay');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+      overlay.classList.toggle('active');
+    });
+    
+    overlay.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      nav.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+    
+    // Close menu when clicking on links
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+        overlay.classList.remove('active');
+      });
+    });
+    
+    // Counter animation for stats
+    function animateCounter() {
+      const counters = document.querySelectorAll('.count');
+      const speed = 200; // The lower the slower
+      
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        
+        const inc = target / speed;
+        
+        if (count < target) {
+          counter.innerText = Math.ceil(count + inc);
+          setTimeout(() => animateCounter(), 1);
+        } else {
+          counter.innerText = target;
+        }
+      });
+    }
+    
+    // Start counter animation when stats section is in view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    observer.observe(document.querySelector('.stats-section'));</script>
+</body>
+</html>

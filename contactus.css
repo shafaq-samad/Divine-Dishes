@@ -1,0 +1,418 @@
+/* ================================
+   Root Variables
+================================ */
+:root {
+  --bg-gradient: linear-gradient(135deg, #fdfbfb, #ebedee);
+  --primary: #6c63ff;
+  --accent: #fc81ae;
+  --accent-2: #a0e7e5;
+  --text: #2d2d2d;
+  --surface: rgba(255, 255, 255, 0.7);
+  --border: rgba(0, 0, 0, 0.1);
+  --shadow: rgba(0, 0, 0, 0.08);
+  --radius: 16px;
+  --transition: 0.3s ease;
+}
+
+/* ================================
+   Global Reset
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+
+    /* ================================
+       Navbar
+    ================================ */
+    .navbar.glass {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 70px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0 2%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      height: 100%;
+    }
+
+    .logo-img {
+      height: 90%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: large;
+      font-weight: 800;
+      color: #555;
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-around;
+      width: 30px;
+      height: 25px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hamburger span {
+      width: 100%;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    /* Mobile Navigation */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+        z-index: 1001;
+      }
+      
+      .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+      
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: white;
+        transition: right 0.3s ease;
+        z-index: 999;
+        padding-top: 80px;
+      }
+      
+      nav.active {
+        right: 0;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      }
+      
+      .nav-links {
+        flex-direction: column;
+        padding: 20px;
+        gap: 2rem;
+      }
+      
+      .nav-links a {
+        font-size: 1.2rem;
+        display: block;
+        padding: 10px 0;
+      }
+      
+      /* Overlay when menu is open */
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 998;
+      }
+      
+      .overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+/* ================================
+   Footer
+================================ */
+.footer {
+  width: 100%;
+  margin-top: 3rem;
+  padding: 1rem;
+  background: var(--surface);
+}
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.socials {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.socials a {
+  font-size: 1.8rem;
+  color: #000;
+  transition: all 0.3s ease;
+}
+
+.socials a:hover {
+  color: #96156f;
+  transform: scale(1.25);
+  text-shadow: 0 0 8px rgba(255, 94, 201, 0.815);
+}
+
+.footer p {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000;
+  letter-spacing: 0.5px;
+}
+
+/* ================================
+   Contact Page Layout & Styling
+================================ */
+
+.contact-section {
+    padding: 3rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+.contact-highlight {
+    color: var(--primary);
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.intro-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.contact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+}
+
+/* Glassmorphism Cards */
+.info-card{
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+    padding: 2%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.contact-form-container { padding: 2rem; background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+    padding: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform var(--transition), box-shadow var(--transition);}
+
+.info-card:hover,
+.contact-form-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 300px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 80px;
+}
+
+.info-card .icon {
+    font-size: 1.8rem;
+    color: #fc5592;
+    margin-left: 4%;
+}
+
+.info-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+}
+.info-card a,
+.info-card p {
+    font-size: 0.9rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.info-card a:hover {
+    color: var(--accent);
+}
+
+.contact-form-container {
+    flex: 2;
+    min-width: 300px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    font-size: 1rem;
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #000000;
+    padding: 1rem;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: var(--radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.map-container {
+    padding: 2rem 0;
+}
+
+.map-container h3 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+}
+
+#map iframe {
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ================================
+   Responsive Styles
+================================ */
+@media (max-width: 768px) {
+    .contact-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .info-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .intro-text {
+        font-size: 1rem;
+    }
+}
+
+  
